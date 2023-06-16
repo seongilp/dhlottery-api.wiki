@@ -1,12 +1,25 @@
-Welcome to the dhlottery-api wiki!
+GitHub Actions로 실행시 아래 에러 발생
+```
+~/work/dhlottery-api main* ❯ dhapi buy_lotto645 -g
+[Lotto645 Buy Request]
+Game A: []
+❓ 위와 같이 구매하시겠습니까? [Y/n] y
+2023-06-16 13:32:08 [error    ] 🚨 에러가 발생했습니다: Expecting value: line 6 column 1 (char 5)
+🚨 에러가 발생했습니다: Expecting value: line 6 column 1 (char 5)
+```
+----
 
-Round: 1062
-Barcode: 50635 06839 17859 21497 64953 21779
-Cost : 5000
-Numbers: 
-		A|24|26|29|36|37|453
-		B|01|05|17|21|39|453
-		C|05|18|32|40|42|433
-		D|12|14|28|33|39|453
-		E|01|07|20|40|41|423
+1게임이라도 구매하고 진행 시 구매한도 초과
+```
+~/work/dhlottery-api main* ❯ dhapi buy_lotto645
+[Lotto645 Buy Request]
+Game A: []
+Game B: []
+Game C: []
+Game D: []
+Game E: []
 
+❓ 위와 같이 구매하시겠습니까? [Y/n] y
+2023-06-16 13:34:46 [error    ] 🚨 에러가 발생했습니다: 구매에 실패했습니다: [온라인복권 주간 구매한도] 초과되었습니다.
+🚨 에러가 발생했습니다: 구매에 실패했습니다: [온라인복권 주간 구매한도] 초과되었습니다.
+```
